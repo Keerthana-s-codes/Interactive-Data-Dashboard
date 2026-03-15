@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Data Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo-title">
+      <h1>Interactive Data Dashboard</h1>
+      <p class="subtitle">Mini assessment – DOM + API</p>
+    </div>
+    <button id="theme-toggle" class="btn secondary-btn" aria-label="Toggle dark/light mode">
+      🌙
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- Random User Generator -->
+    <section class="card" id="random-user-section">
+      <div class="card-header">
+        <h2>Random User Generator</h2>
+        <button id="generate-user-btn" class="btn primary-btn">Generate User</button>
+      </div>
+      <p class="card-description">Fetch a random user profile using the RandomUser API.</p>
+      <div id="user-loading" class="loading hidden">Loading user...</div>
+      <div id="user-list" class="user-list">
+        <!-- User cards will be injected here -->
+      </div>
+      <div class="card-footer small-text">
+        API: <code>https://randomuser.me/api/</code>
+      </div>
+    </section>
+
+    <!-- Weather Search -->
+    <section class="card" id="weather-section">
+      <div class="card-header">
+        <h2>Weather Search</h2>
+      </div>
+      <p class="card-description">Search current weather for a city using Open-Meteo.</p>
+      <form id="weather-form" class="inline-form">
+        <input
+          type="text"
+          id="city-input"
+          class="input"
+          placeholder="Enter city name (e.g., London)"
+          required
+        />
+        <button type="submit" class="btn primary-btn">Search</button>
+      </form>
+      <div id="weather-loading" class="loading hidden">Fetching weather...</div>
+      <div id="weather-result" class="weather-result hidden">
+        <!-- Weather data will be injected here -->
+      </div>
+      <p id="weather-error" class="error-message hidden"></p>
+      <div class="card-footer small-text">
+        API: <code>https://api.open-meteo.com/v1/forecast</code>
+      </div>
+    </section>
+
+    <!-- To Do List -->
+    <section class="card" id="todo-section">
+      <div class="card-header">
+        <h2>To Do List</h2>
+      </div>
+      <p class="card-description">Manage your tasks – add, complete, and delete.</p>
+      <form id="todo-form" class="inline-form">
+        <input
+          type="text"
+          id="todo-input"
+          class="input"
+          placeholder="Add a new task"
+          required
+        />
+        <button type="submit" class="btn primary-btn">Add</button>
+      </form>
+      <ul id="todo-list" class="todo-list">
+        <!-- Tasks will be injected here -->
+      </ul>
+      <div class="card-footer small-text">
+        Tasks are saved in your browser using <code>localStorage</code>.
+      </div>
+    </section>
+
+    <!-- Live Search Filter -->
+    <section class="card" id="search-section">
+      <div class="card-header">
+        <h2>Live Product Search</h2>
+      </div>
+      <p class="card-description">
+        Type to filter the list of products in real time.
+      </p>
+      <input
+        type="text"
+        id="product-search-input"
+        class="input full-width"
+        placeholder="Search products..."
+      />
+      <ul id="product-list" class="product-list">
+        <!-- Products will be injected here -->
+      </ul>
+    </section>
+  </main>
+
+  <footer class="app-footer small-text">
+    Built with HTML, CSS, and JavaScript – DOM + API mini assessment.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
